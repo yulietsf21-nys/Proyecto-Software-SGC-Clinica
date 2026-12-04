@@ -10,6 +10,11 @@ class UsuarioSchema(BaseModel):
     contrasena: str
     rol: str = "Auxiliar"
 
+# Modelo para Login
+class LoginSchema(BaseModel):
+    correo: str
+    contrasena: str    
+
 # Modelo para Servicios Médicos
 class ServicioSchema(BaseModel):
     nombre_servicio: str

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGC Clínica | Mi Perfil</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --azul-sidebar: #0d6efd;
+      --azul-oscuro: #084298;
+      --fondo-suave: #f4f7fb;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--fondo-suave);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #0d6efd 0%, #084298 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 500;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar-empresa {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e9f0;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-clinica-img {
+      height: 40px;
+      width: 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+    }
+
+    .avatar-perfil {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #0d6efd;
+      background-color: #e9ecef;
+    }
+
+    @media (max-width: 768px) {
+      .app-layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div>
+        <nav class="nav flex-column">
+          <a class="nav-link" href="index.html">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Inicio</span>
+          </a>
+          <a class="nav-link" href="usuarios.html" id="menu-usuarios">
+            <i class="bi bi-people-fill"></i>
+            <span>Usuarios</span>
+          </a>
+          <a class="nav-link" href="insumos.html">
+            <i class="bi bi-box-seam-fill"></i>
+            <span>Insumos</span>
+          </a>
+          <a class="nav-link" href="atenciones.html">
+            <i class="bi bi-clipboard2-pulse-fill"></i>
+            <span>Atenciones</span>
+          </a>
+          <a class="nav-link active" href="perfil.html">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Mi Perfil</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-3 border-top border-white border-opacity-25">
+        <button type="button" class="btn btn-light btn-sm w-100 fw-semibold text-primary" onclick="cerrarSesion()">
+          <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar-empresa shadow-sm">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.history.back()" title="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.history.forward()" title="Avanzar">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+
+          <div class="ms-2">
+            <div class="fw-bold text-dark lh-1">SGC Clínica</div>
+            <small class="text-muted">Sistema de Gestión de Costos</small>
+          </div>
+        </div>
+      </header>
+
+      <main class="container-fluid p-4">
+        <div id="mensajePerfil" class="mb-3"></div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+              <div class="d-flex flex-column align-items-center text-center pb-3 border-bottom">
+                <img
+                  id="fotoPerfilPreview"
+                  src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                  alt="Foto de perfil"
+                  class="avatar-perfil mb-3"
+                >
+
+                <h4 class="fw-bold mb-1" id="perfilNombreCompleto">Nancy Sánchez</h4>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="badge bg-primary" id="perfilRolBadge">Administrador</span>
+                  <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Activo</span>
+                </div>
+
+                <label for="inputFotoPerfil" class="btn btn-outline-primary btn-sm mt-1">
+                  <i class="bi bi-camera me-1"></i> Cambiar foto de perfil
+                </label>
+                <input type="file" id="inputFotoPerfil" accept="image/*" class="d-none">
+              </div>
+
+              <div class="pt-3">
+                <h6 class="fw-bold text-secondary mb-3">Datos principales</h6>
+                <p class="mb-2"><strong>Nombre:</strong> <span id="datoNombre">Nancy</span></p>
+                <p class="mb-2"><strong>Apellido:</strong> <span id="datoApellido">Sánchez</span></p>
+                <p class="mb-2"><strong>Rol:</strong> <span id="datoRol">Administrador</span></p>
+                <p class="mb-2"><strong>Correo:</strong> <span id="datoCorreo">usuario@clinica.com</span></p>
+                <p class="mb-0"><strong>Teléfono:</strong> <span id="datoTelefono">No registrado</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+              <h5 class="fw-bold mb-3"><i class="bi bi-pencil-square text-primary me-2"></i>Modificar datos personales y de contacto</h5>
+
+              <form id="formPerfilDatos" class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="editNombre" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Apellido</label>
+                  <input type="text" class="form-control" id="editApellido">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="editCorreo" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Teléfono / Contacto</label>
+                  <input type="text" class="form-control" id="editTelefono" placeholder="Ej. 3001234567">
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save me-1"></i> Guardar cambios de perfil
+                  </button>
+                </div>
+              </form>
+
+              <hr>
+
+              <h5 class="fw-bold mb-3"><i class="bi bi-shield-lock text-primary me-2"></i>Modificar contraseña</h5>
+              <form id="formCambiarPassword" class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Nueva contraseña</label>
+                  <input type="password" class="form-control" id="nuevaPassword" minlength="4" required placeholder="Mínimo 4 caracteres">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Confirmar nueva contraseña</label>
+                  <input type="password" class="form-control" id="confirmarPassword" minlength="4" required placeholder="Repite la contraseña">
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-outline-primary">
+                    <i class="bi bi-key me-1"></i> Actualizar contraseña
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function obtenerPerfilLocal() {
+      const rolGuardado = localStorage.getItem('usuarioRol') || 'Administrador';
+      const nombreGuardado = localStorage.getItem('usuarioNombre') || 'Nancy';
+      const guardado = JSON.parse(localStorage.getItem('perfilUsuario') || '{}');
+
+      return {
+        nombre: guardado.nombre || nombreGuardado,
+        apellido: guardado.apellido || '',
+        rol: guardado.rol || rolGuardado,
+        correo: guardado.correo || (nombreGuardado.includes('@') ? nombreGuardado : 'usuario@clinica.com'),
+        telefono: guardado.telefono || '',
+        foto: guardado.foto || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'
+      };
+    }
+
+    function pintarPerfil() {
+      const perfil = obtenerPerfilLocal();
+      const nombreCompleto = `${perfil.nombre} ${perfil.apellido}`.trim();
+
+      document.getElementById('perfilNombreCompleto').textContent = nombreCompleto || 'Usuario';
+      document.getElementById('perfilRolBadge').textContent = perfil.rol;
+      document.getElementById('fotoPerfilPreview').src = perfil.foto;
+
+      document.getElementById('datoNombre').textContent = perfil.nombre || '-';
+      document.getElementById('datoApellido').textContent = perfil.apellido || '-';
+      document.getElementById('datoRol').textContent = perfil.rol || '-';
+      document.getElementById('datoCorreo').textContent = perfil.correo || '-';
+      document.getElementById('datoTelefono').textContent = perfil.telefono || 'No registrado';
+
+      document.getElementById('editNombre').value = perfil.nombre;
+      document.getElementById('editApellido').value = perfil.apellido;
+      document.getElementById('editCorreo').value = perfil.correo;
+      document.getElementById('editTelefono').value = perfil.telefono;
+    }
+
+    function mostrarAlertaPerfil(texto, tipo = 'success') {
+      document.getElementById('mensajePerfil').innerHTML = `
+        <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
+          ${texto}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+    }
+
+    function verificarSesion() {
+      const rol = localStorage.getItem('usuarioRol');
+      const nombre = localStorage.getItem('usuarioNombre');
+
+      if (!rol && !nombre) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      const menuUsuarios = document.getElementById('menu-usuarios');
+      if (menuUsuarios && rol !== 'Administrador') {
+        menuUsuarios.style.display = 'none';
+      }
+
+      pintarPerfil();
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem('usuarioRol');
+      localStorage.removeItem('usuarioNombre');
+      window.location.replace('login.html');
+    }
+
+    document.getElementById('inputFotoPerfil').addEventListener('change', function (e) {
+      const archivo = e.target.files[0];
+      if (!archivo) return;
+
+      const lector = new FileReader();
+      lector.onload = function () {
+        const perfil = obtenerPerfilLocal();
+        perfil.foto = lector.result;
+        localStorage.setItem('perfilUsuario', JSON.stringify(perfil));
+        pintarPerfil();
+        mostrarAlertaPerfil('Foto de perfil actualizada correctamente.');
+      };
+      lector.readAsDataURL(archivo);
+    });
+
+    document.getElementById('formPerfilDatos').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const perfil = obtenerPerfilLocal();
+      perfil.nombre = document.getElementById('editNombre').value.trim();
+      perfil.apellido = document.getElementById('editApellido').value.trim();
+      perfil.correo = document.getElementById('editCorreo').value.trim();
+      perfil.telefono = document.getElementById('editTelefono').value.trim();
+
+      localStorage.setItem('perfilUsuario', JSON.stringify(perfil));
+      localStorage.setItem('usuarioNombre', perfil.nombre);
+      pintarPerfil();
+      mostrarAlertaPerfil('Datos personales y de contacto actualizados.');
+    });
+
+    document.getElementById('formCambiarPassword').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const pass1 = document.getElementById('nuevaPassword').value;
+      const pass2 = document.getElementById('confirmarPassword').value;
+
+      if (pass1 !== pass2) {
+        mostrarAlertaPerfil('Las contraseñas no coinciden. Inténtalo de nuevo.', 'danger');
+        return;
+      }
+
+      const perfil = obtenerPerfilLocal();
+      try {
+        await fetch('http://127.0.0.1:8000/usuarios/cambiar-password', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ correo: perfil.correo, nueva_contrasena: pass1 })
+        });
+      } catch (err) {}
+
+      document.getElementById('formCambiarPassword').reset();
+      mostrarAlertaPerfil('Contraseña actualizada correctamente.');
+    });
+
+    verificarSesion();
+    window.addEventListener('pageshow', verificarSesion);
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,151 +1,576 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGC - Clínica | Gestión de Atenciones</title>
-    <!-- Bootstrap para un diseño limpio y rápido -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGC - Clínica | Gestión de Atenciones</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --azul-sidebar: #0d6efd;
+      --azul-oscuro: #084298;
+      --fondo-suave: #f4f7fb;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--fondo-suave);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: linear-gradient(180deg, #0d6efd 0%, #084298 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 500;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar-empresa {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e9f0;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-clinica-img {
+      height: 40px;
+      width: 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+    }
+
+    .avatar-mini {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #0d6efd;
+    }
+
+    @media (max-width: 768px) {
+      .app-layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
 </head>
-<body class="bg-light">
+<body>
+  <div class="app-layout">
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <div>
+        <nav class="nav flex-column">
+          <a class="nav-link" href="index.html">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Inicio</span>
+          </a>
+          <a class="nav-link" href="usuarios.html" id="menu-usuarios">
+            <i class="bi bi-people-fill"></i>
+            <span>Usuarios</span>
+          </a>
+          <a class="nav-link" href="insumos.html" id="menu-insumos">
+            <i class="bi bi-box-seam-fill"></i>
+            <span>Insumos</span>
+          </a>
+          <a class="nav-link active" href="atenciones.html" id="menu-atenciones">
+            <i class="bi bi-clipboard2-pulse-fill"></i>
+            <span>Atenciones</span>
+          </a>
+          <a class="nav-link" href="perfil.html">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Mi Perfil</span>
+          </a>
+        </nav>
+      </div>
 
-    <!-- Navbar de navegación -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">SGC Clínica</a>
-            <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="index.html">Inicio</a>
-                <a class="nav-link" href="usuarios.html">Usuarios</a>
-                <a class="nav-link" href="insumos.html">Insumos</a>
-                <a class="nav-link active" href="atenciones.html">Atenciones</a>
+      <div class="pt-3 border-top border-white border-opacity-25">
+        <button type="button" class="btn btn-light btn-sm w-100 fw-semibold text-primary" onclick="cerrarSesion()">
+          <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-area">
+      <!-- BARRA SUPERIOR -->
+      <header class="topbar-empresa shadow-sm">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.history.back()" title="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.history.forward()" title="Avanzar">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+
+          <div class="d-flex align-items-center gap-2 ms-2">
+            <div class="logo-clinica-img d-flex align-items-center justify-content-center rounded-3"
+                 style="background-color: #e8effd; color: #0d6efd;">
+              <i class="bi bi-hospital fs-5"></i>
             </div>
-        </div>
-    </nav>
-
-    <div class="container">
-        <h2 class="mb-3">Gestión de Atenciones Médicas </h2>
-
-        <!-- Formulario con Menú Desplegable (Select) para la Llave Foránea -->
-        <div class="card p-4 shadow-sm mb-4">
-            <h4>Registrar Nueva Atención</h4>
-            <form id="formAtencion">
-                <div class="mb-3">
-                    <label class="form-label">Seleccionar Servicio Médico :</label>
-                    <select id="id_servicio" class="form-select" required>
-                        <option value="">Cargando servicios...</option>
-                    </select>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Área / Departamento:</label>
-                    <input type="text" id="area_departamento" class="form-control" required placeholder="Ej. Urgencias, Consulta Externa">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Fecha de Atención:</label>
-                    <input type="date" id="fecha_atencion" class="form-control" required>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Costo Total:</label>
-                    <input type="number" step="0.01" id="costo_total" class="form-control" required placeholder="Ej. 150000">
-                </div>
-                <button type="submit" class="btn btn-success">Guardar Atención</button>
-            </form>
+            <div class="lh-1">
+              <div class="fw-bold text-dark">SGC Clínica</div>
+              <small class="text-muted">Sistema de Gestión de Costos</small>
+            </div>
+          </div>
         </div>
 
-        <!-- Tabla para ver los registros -->
-        <div class="card p-4 shadow-sm">
-            <h4>Atenciones Registradas</h4>
-            <table class="table table-striped mt-2">
-                <thead>
-                    <tr>
-                        <th>ID Atención</th>
-                        <th>ID Servicio</th>
-                        <th>Área</th>
-                        <th>Fecha</th>
-                        <th>Costo Total</th>
-                    </tr>
-                </thead>
-                <tbody id="tablaAtenciones">
-                    <!-- Los datos se cargan dinámicamente con JavaScript -->
-                </tbody>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+            <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;"></i> Activo
+          </span>
+
+          <a href="perfil.html" class="text-decoration-none d-flex align-items-center gap-2 bg-light border rounded-pill px-3 py-1">
+            <img id="topAvatar" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar" class="avatar-mini">
+            <div class="lh-1 text-start">
+              <div class="fw-semibold text-dark small" id="topNombre">Nancy</div>
+              <small class="text-primary" style="font-size: 0.72rem;" id="topRol">Administrador</small>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- CONTENIDO -->
+      <main class="container-fluid p-4">
+        <div id="alertaSistemaAtenciones" class="mb-3"></div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <h2 class="text-primary fw-bold mb-0">Gestión de Atenciones Médicas</h2>
+          <button type="button" class="btn btn-primary" id="btnRegistrarAtencion" onclick="abrirModalNuevaAtencion()">
+            <i class="bi bi-plus-circle me-1"></i> Registrar nueva atención
+          </button>
+        </div>
+
+        <!-- Tabla para Listar Atenciones -->
+        <div class="card border-0 shadow-sm rounded-4 p-4" id="seccionTablaAtenciones">
+          <h5 class="mb-3 fw-bold">Atenciones Registradas</h5>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>ID Atención</th>
+                  <th>ID Servicio</th>
+                  <th>Área</th>
+                  <th>Fecha</th>
+                  <th>Costo Total</th>
+                  <th class="text-center" id="colAccionesAtenciones">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaAtenciones">
+                <!-- Datos dinámicos -->
+              </tbody>
             </table>
+          </div>
         </div>
+      </main>
     </div>
+  </div>
 
-    <!-- Script principal para consumir la API -->
-    <script>
-        const API_URL = "http://127.0.0.1:8000";
+  <!-- VENTANA FLOTANTE (MODAL) PARA REGISTRAR / MODIFICAR ATENCIÓN -->
+  <div class="modal fade" id="modalAtencion" tabindex="-1" aria-labelledby="tituloModalAtencion" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="tituloModalAtencion">Registrar Nueva Atención</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="alertaModalAtencion" class="mb-3"></div>
+          <form id="formAtencion" class="row g-3">
+            <input type="hidden" id="atencionIdEditando">
+            <div class="col-md-6">
+              <label for="id_servicio" class="form-label">Seleccionar Servicio Médico:</label>
+              <select id="id_servicio" class="form-select" required>
+                <option value="">Cargando servicios...</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="area_departamento" class="form-label">Área / Departamento:</label>
+              <input type="text" id="area_departamento" class="form-control" required placeholder="Ej. Urgencias, Consulta Externa">
+            </div>
+            <div class="col-md-6">
+              <label for="fecha_atencion" class="form-label">Fecha de Atención:</label>
+              <input type="date" id="fecha_atencion" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="costo_total" class="form-label">Costo Total:</label>
+              <input type="number" step="0.01" min="0" id="costo_total" class="form-control" required placeholder="Ej. 150000">
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2 pt-2">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-success" id="btnGuardarAtencion">Guardar Atención</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        // 1. Cargar los servicios en el menú desplegable (<select>) al abrir la página
-        async function cargarServiciosSelect() {
-            try {
-                let respuesta = await fetch(`${API_URL}/servicios`);
-                let servicios = await respuesta.json();
-                let select = document.getElementById("id_servicio");
-                select.innerHTML = '<option value="">Seleccione un servicio...</option>';
-                servicios.forEach(s => {
-                    select.innerHTML += `<option value="${s.id_servicio}">${s.nombre_servicio} - (${s.categoria})</option>`;
-                });
-            } catch (error) {
-                console.error("Error al cargar servicios:", error);
-            }
-        }
+  <!-- VENTANA FLOTANTE PARA CONFIRMAR ELIMINACIÓN -->
+  <div class="modal fade" id="modalConfirmarEliminarAtencion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-danger">Confirmar eliminación</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          ¿Seguro que deseas eliminar la atención <strong id="detalleAtencionEliminar">este registro</strong>?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmarEliminarAtencion">Sí, eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        // 2. Cargar la lista de atenciones en la tabla
-        async function cargarAtenciones() {
-            try {
-                let respuesta = await fetch(`${API_URL}/atenciones`);
-                let atenciones = await respuesta.json();
-                let tbody = document.getElementById("tablaAtenciones");
-                tbody.innerHTML = "";
-                atenciones.forEach(a => {
-                    tbody.innerHTML += `
-                        <tr>
-                            <td>${a.id_atencion || 'N/A'}</td>
-                            <td>${a.id_servicio}</td>
-                            <td>${a.area_departamento}</td>
-                            <td>${a.fecha_atencion}</td>
-                            <td>$ ${a.costo_total}</td>
-                        </tr>
-                    `;
-                });
-            } catch (error) {
-                console.error("Error al cargar atenciones:", error);
-            }
-        }
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const API_URL = 'http://127.0.0.1:8000';
+    const ROLES_AUTORIZADOS_ATENCIONES = ['Administrador', 'Auxiliar'];
+    let listaAtencionesCache = [];
+    let idAtencionPendienteEliminar = null;
 
-        // 3. Enviar el formulario para crear una nueva atención
-        document.getElementById("formAtencion").addEventListener("submit", async function(e) {
-            e.preventDefault();
-            
-            let nuevaAtencion = {
-                id_servicio: parseInt(document.getElementById("id_servicio").value),
-                area_departamento: document.getElementById("area_departamento").value,
-                fecha_atencion: document.getElementById("fecha_atencion").value,
-                costo_total: parseFloat(document.getElementById("costo_total").value)
-            };
+    function puedeGestionarAtenciones() {
+      const rol = localStorage.getItem('usuarioRol') || '';
+      return ROLES_AUTORIZADOS_ATENCIONES.includes(rol);
+    }
 
-            try {
-                let respuesta = await fetch(`${API_URL}/atenciones`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(nuevaAtencion)
-                });
+    function obtenerInstanciaModalAtencion() {
+      const el = document.getElementById('modalAtencion');
+      return el && typeof bootstrap !== 'undefined'
+        ? bootstrap.Modal.getOrCreateInstance(el)
+        : null;
+    }
 
-                if (respuesta.ok) {
-                    alert("¡Atención registrada con éxito!");
-                    document.getElementById("formAtencion").reset();
-                    cargarAtenciones();
-                } else {
-                    alert("Error al registrar la atención.");
-                }
-            } catch (error) {
-                console.error("Error en la petición:", error);
-            }
+    function obtenerInstanciaModalEliminarAtencion() {
+      const el = document.getElementById('modalConfirmarEliminarAtencion');
+      return el && typeof bootstrap !== 'undefined'
+        ? bootstrap.Modal.getOrCreateInstance(el)
+        : null;
+    }
+
+    function mostrarAlertaAtencion(mensaje, esError = false) {
+      const contenedor = document.getElementById('alertaSistemaAtenciones');
+      if (!contenedor) return;
+
+      const tipo = esError ? 'danger' : 'success';
+      const icono = esError ? 'bi-exclamation-octagon-fill' : 'bi-check-circle-fill';
+
+      contenedor.innerHTML = `
+        <div class="alert alert-${tipo} alert-dismissible fade show shadow-sm rounded-3" role="alert">
+          <i class="bi ${icono} me-2"></i>${mensaje}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+      `;
+    }
+
+    function mostrarAlertaModalAtencion(mensaje) {
+      const contenedor = document.getElementById('alertaModalAtencion');
+      if (!contenedor) return;
+      contenedor.innerHTML = `
+        <div class="alert alert-warning alert-dismissible fade show mb-0" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>${mensaje}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+      `;
+    }
+
+    function limpiarAlertaModalAtencion() {
+      const contenedor = document.getElementById('alertaModalAtencion');
+      if (contenedor) contenedor.innerHTML = '';
+    }
+
+    function abrirModalNuevaAtencion() {
+      if (!puedeGestionarAtenciones()) {
+        mostrarAlertaAtencion('Tu rol solo tiene permisos de consulta en atenciones médicas.', true);
+        return;
+      }
+      limpiarAlertaModalAtencion();
+      document.getElementById('formAtencion').reset();
+      document.getElementById('atencionIdEditando').value = '';
+      document.getElementById('tituloModalAtencion').textContent = 'Registrar Nueva Atención';
+      document.getElementById('btnGuardarAtencion').textContent = 'Guardar Atención';
+      const instancia = obtenerInstanciaModalAtencion();
+      if (instancia) instancia.show();
+    }
+
+    function prepararEdicionAtencion(idAtencion) {
+      if (!puedeGestionarAtenciones()) {
+        mostrarAlertaAtencion('No tienes permisos para modificar atenciones médicas.', true);
+        return;
+      }
+      const atencion = listaAtencionesCache.find(item => String(item.id_atencion) === String(idAtencion));
+      if (!atencion) {
+        mostrarAlertaAtencion('No se encontraron los datos de la atención seleccionada.', true);
+        return;
+      }
+
+      limpiarAlertaModalAtencion();
+      document.getElementById('atencionIdEditando').value = atencion.id_atencion;
+      document.getElementById('id_servicio').value = atencion.id_servicio ?? '';
+      document.getElementById('area_departamento').value = atencion.area_departamento ?? '';
+      document.getElementById('fecha_atencion').value = String(atencion.fecha_atencion || '').slice(0, 10);
+      document.getElementById('costo_total').value = atencion.costo_total ?? 0;
+      document.getElementById('tituloModalAtencion').textContent = 'Modificar Atención';
+      document.getElementById('btnGuardarAtencion').textContent = 'Actualizar Atención';
+
+      const instancia = obtenerInstanciaModalAtencion();
+      if (instancia) instancia.show();
+    }
+
+    function abrirModalEliminarAtencion(idAtencion, areaTexto) {
+      if (!puedeGestionarAtenciones()) {
+        mostrarAlertaAtencion('No tienes permisos para eliminar atenciones médicas.', true);
+        return;
+      }
+      idAtencionPendienteEliminar = idAtencion;
+      const label = document.getElementById('detalleAtencionEliminar');
+      if (label) {
+        label.textContent = areaTexto ? `#${idAtencion} (${areaTexto})` : `#${idAtencion}`;
+      }
+      const instancia = obtenerInstanciaModalEliminarAtencion();
+      if (instancia) instancia.show();
+    }
+
+    function cerrarModalAtencionYIrALista() {
+      const instancia = obtenerInstanciaModalAtencion();
+      if (instancia) instancia.hide();
+      const listaEl = document.getElementById('seccionTablaAtenciones');
+      if (listaEl) {
+        listaEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function actualizarVisibilidadAccionesAtenciones() {
+      const autorizado = puedeGestionarAtenciones();
+      const btnRegistrar = document.getElementById('btnRegistrarAtencion');
+      const colAcciones = document.getElementById('colAccionesAtenciones');
+
+      if (btnRegistrar) {
+        btnRegistrar.style.display = autorizado ? '' : 'none';
+      }
+      if (colAcciones) {
+        colAcciones.style.display = autorizado ? '' : 'none';
+      }
+      document.querySelectorAll('.celda-acciones-atencion').forEach(celda => {
+        celda.style.display = autorizado ? '' : 'none';
+      });
+    }
+
+    async function cargarServiciosSelect() {
+      try {
+        const respuesta = await fetch(`${API_URL}/servicios`);
+        const servicios = await respuesta.json();
+        const select = document.getElementById('id_servicio');
+        select.innerHTML = '<option value="">Seleccione un servicio...</option>';
+        servicios.forEach(s => {
+          select.innerHTML += `<option value="${s.id_servicio}">${s.nombre_servicio} - (${s.categoria})</option>`;
+        });
+      } catch (error) {
+        console.error('Error al cargar servicios:', error);
+      }
+    }
+
+    async function cargarAtenciones() {
+      try {
+        const respuesta = await fetch(`${API_URL}/atenciones`);
+        const atenciones = await respuesta.json();
+        listaAtencionesCache = Array.isArray(atenciones) ? atenciones : [];
+        const tbody = document.getElementById('tablaAtenciones');
+        tbody.innerHTML = '';
+        const autorizado = puedeGestionarAtenciones();
+
+        listaAtencionesCache.forEach(a => {
+          const areaSegura = String(a.area_departamento || '').replace(/'/g, "\\'");
+          tbody.innerHTML += `
+            <tr>
+              <td>${a.id_atencion || 'N/A'}</td>
+              <td>${a.id_servicio}</td>
+              <td>${a.area_departamento}</td>
+              <td>${a.fecha_atencion}</td>
+              <td>$ ${a.costo_total}</td>
+              <td class="text-center celda-acciones-atencion" style="${autorizado ? '' : 'display: none;'}">
+                <div class="d-inline-flex gap-2">
+                  <button type="button" class="btn btn-warning btn-sm" onclick="prepararEdicionAtencion('${a.id_atencion}')">
+                    Editar
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="abrirModalEliminarAtencion('${a.id_atencion}', '${areaSegura}')">
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        });
+        actualizarVisibilidadAccionesAtenciones();
+      } catch (error) {
+        console.error('Error al cargar atenciones:', error);
+      }
+    }
+
+    document.getElementById('formAtencion').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      if (!puedeGestionarAtenciones()) {
+        cerrarModalAtencionYIrALista();
+        mostrarAlertaAtencion('No tienes permisos para guardar cambios en atenciones.', true);
+        return;
+      }
+
+      const idEditando = document.getElementById('atencionIdEditando').value.trim();
+      const esEdicion = Boolean(idEditando);
+
+      const datosAtencion = {
+        id_servicio: parseInt(document.getElementById('id_servicio').value, 10),
+        area_departamento: document.getElementById('area_departamento').value.trim(),
+        fecha_atencion: document.getElementById('fecha_atencion').value,
+        costo_total: parseFloat(document.getElementById('costo_total').value)
+      };
+
+      if (isNaN(datosAtencion.costo_total) || datosAtencion.costo_total < 0) {
+        mostrarAlertaModalAtencion('El costo total no puede ser un número negativo.');
+        document.getElementById('costo_total').focus();
+        return;
+      }
+
+      const url = esEdicion ? `${API_URL}/atenciones/${idEditando}` : `${API_URL}/atenciones`;
+      const metodo = esEdicion ? 'PUT' : 'POST';
+
+      try {
+        const respuesta = await fetch(url, {
+          method: metodo,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datosAtencion)
         });
 
-        // Ejecutar funciones al cargar la página
-        cargarServiciosSelect();
-        cargarAtenciones();
-    </script>
+        const data = await respuesta.json().catch(() => ({}));
+
+        if (respuesta.ok && !data.error) {
+          document.getElementById('formAtencion').reset();
+          document.getElementById('atencionIdEditando').value = '';
+          await cargarAtenciones();
+          cerrarModalAtencionYIrALista();
+          mostrarAlertaAtencion(
+            esEdicion ? '¡Atención actualizada con éxito!' : '¡Atención registrada con éxito!',
+            false
+          );
+        } else {
+          console.error('Error al guardar atención:', data);
+          cerrarModalAtencionYIrALista();
+          mostrarAlertaAtencion(data.error || 'Error al guardar la atención.', true);
+        }
+      } catch (error) {
+        console.error('Error en la petición:', error);
+        cerrarModalAtencionYIrALista();
+        mostrarAlertaAtencion('Error al conectar con el servidor.', true);
+      }
+    });
+
+    document.getElementById('btnConfirmarEliminarAtencion').addEventListener('click', async function () {
+      if (!puedeGestionarAtenciones() || !idAtencionPendienteEliminar) return;
+
+      const idEliminar = idAtencionPendienteEliminar;
+      idAtencionPendienteEliminar = null;
+
+      try {
+        const respuesta = await fetch(`${API_URL}/atenciones/${idEliminar}`, {
+          method: 'DELETE'
+        });
+        const data = await respuesta.json().catch(() => ({}));
+
+        const instancia = obtenerInstanciaModalEliminarAtencion();
+        if (instancia) instancia.hide();
+
+        if (respuesta.ok && !data.error) {
+          await cargarAtenciones();
+          document.getElementById('seccionTablaAtenciones')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          mostrarAlertaAtencion('Atención eliminada correctamente.', false);
+        } else {
+          mostrarAlertaAtencion(data.error || 'No se pudo eliminar la atención.', true);
+        }
+      } catch (error) {
+        console.error('Error al eliminar atención:', error);
+        const instancia = obtenerInstanciaModalEliminarAtencion();
+        if (instancia) instancia.hide();
+        mostrarAlertaAtencion('Error al conectar con el servidor.', true);
+      }
+    });
+
+    function verificarSesion() {
+      const rol = localStorage.getItem('usuarioRol');
+      const nombre = localStorage.getItem('usuarioNombre');
+      if (!rol && !nombre) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      const perfil = JSON.parse(localStorage.getItem('perfilUsuario') || '{}');
+      const nombreMostrar = perfil.nombre || nombre || 'Usuario';
+      const elNombre = document.getElementById('topNombre');
+      const elRol = document.getElementById('topRol');
+      const elAvatar = document.getElementById('topAvatar');
+
+      if (elNombre) elNombre.textContent = nombreMostrar;
+      if (elRol && rol) elRol.textContent = rol;
+      if (elAvatar && perfil.foto) elAvatar.src = perfil.foto;
+
+      actualizarVisibilidadAccionesAtenciones();
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem('usuarioRol');
+      localStorage.removeItem('usuarioNombre');
+      window.location.replace('login.html');
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      cargarServiciosSelect();
+      cargarAtenciones();
+      verificarSesion();
+    });
+
+    window.addEventListener('pageshow', function () {
+      verificarSesion();
+    });
+  </script>
 </body>
 </html>

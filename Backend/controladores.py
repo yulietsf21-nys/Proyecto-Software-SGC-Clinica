@@ -1,7 +1,8 @@
 from servicios import (
     obtener_usuarios, crear_usuario, modificar_usuario, eliminacion_logica_usuario,
+    autenticar_usuario_service,
     obtener_servicios, crear_servicio,
-    obtener_insumos, crear_insumo,
+    obtener_insumos, crear_insumo, actualizar_insumo, eliminar_insumo,
     obtener_atenciones, crear_atencion, modificar_atencion, eliminar_atencion,
     obtener_atencion_insumos, crear_detalle_atencion
 )
@@ -19,6 +20,9 @@ def actualizar_usuario_db(usuario_id, usuario):
 
 def eliminar_usuario_db(usuario_id):
     return eliminacion_logica_usuario(usuario_id)
+# Login
+def autenticar_usuario_db(credenciales):
+    return autenticar_usuario_service(credenciales)
 
 # 2. Servicios
 def obtener_servicios_db():
@@ -33,6 +37,13 @@ def obtener_insumos_db():
 
 def crear_insumo_db(insumo):
     return crear_insumo(insumo)
+
+def actualizar_insumo_db(id_insumo: int, insumo):
+    return actualizar_insumo(id_insumo, insumo)
+
+
+def eliminar_insumo_db(id_insumo: int):
+    return eliminar_insumo(id_insumo)    
 
 # 4. Atenciones
 def obtener_atenciones_db():

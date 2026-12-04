@@ -1,3 +1,4 @@
+from fastapi import HTTPException
 from conexion import conectar_db
 from modelos import ( 
     UsuarioSchema,
@@ -120,6 +121,59 @@ def eliminacion_logica_usuario(usuario_id: int):
         cursor.close()
         conexion.close()
 
+# Autenticar Login
+def autenticar_usuario_service(credenciales):
+    conexion = conectar_db()
+    if conexion is None:
+        return {"error": "No se pudo conectar a la base de datos"}
+    
+    try:
+        cursor = conexion.cursor()
+        
+        # Consultar el usuario en PostgreSQL por su correo
+        query = "SELECT id_usuario, nombre, apellido, correo, contrasena, rol, activo FROM usuarios WHERE correo = %s;"
+        cursor.execute(query, (credenciales.correo,))
+        usuario_db = cursor.fetchone()
+        
+        cursor.close()
+        conexion.close()
+        
+        # Si no existe el usuario
+        if not usuario_db:
+            from fastapi import HTTPException
+            raise HTTPException(status_code=400, detail="Correo o contraseña incorrectos")
+        
+        # Extraemos los datos de la tupla que devuelve la base de datos
+        id_usuario, nombre, apellido, correo, contrasena_guardada, rol, activo = usuario_db
+        
+        # Validamos la contraseña
+        if contrasena_guardada != credenciales.contrasena:
+            from fastapi import HTTPException
+            raise HTTPException(status_code=400, detail="Correo o contraseña incorrectos")
+
+        # Validamos que el usuario este activo
+        if not activo:
+            from fastapi import HTTPException
+            raise HTTPException(status_code=403, detail="Acceso denegado: El usuario se encuentra inactivo.")
+        
+        # Retornamos el JSON con el rol guardado en PostgreSQL
+        return {
+            "mensaje": "Inicio de sesión exitoso",
+            "usuario": {
+                "id": id_usuario,
+                "nombre": nombre,
+                "correo": correo,
+                "rol": rol  
+            }
+        }
+        
+    except Exception as e:
+        if "HTTPException" in str(type(e)):
+            raise e
+        print("Error en login:", e)
+        from fastapi import HTTPException
+        raise HTTPException(status_code=500, detail="Error interno en el servidor")
+
  # 2. Controlador de Servicios Médicos
  # Consultar servicio
 def obtener_servicios():
@@ -226,6 +280,72 @@ def crear_insumo(insumo: InsumoSchema):
     except Exception as e:
         print(f"Error al crear insumo: {e}")
         return {"error": "No se pudo registrar el insumo"}
+
+# Actualizar Insumo
+def actualizar_insumo(id_insumo: int, insumo: InsumoSchema):
+    conexion = conectar_db()
+    if conexion is None:
+        return {"error": "No se pudo conectar a la base de datos"}
+
+    try:
+        cursor = conexion.cursor()
+        query = """
+            UPDATE insumos
+            SET nombre_insumo = %s,
+                costo_unitario = %s,
+                unidad_medida = %s,
+                stock = %s
+            WHERE id_insumo = %s
+            RETURNING id_insumo;
+        """
+        valores = (
+            insumo.nombre_insumo,
+            insumo.costo_unitario,
+            insumo.unidad_medida,
+            insumo.stock,
+            id_insumo
+        )
+        cursor.execute(query, valores)
+        actualizado = cursor.fetchone()
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+
+        if not actualizado:
+            return {"error": "Insumo no encontrado"}
+
+        return {"mensaje": "Insumo actualizado con éxito", "id_insumo": actualizado[0]}
+    except Exception as e:
+        print(f"Error al actualizar insumo: {e}")
+        return {"error": "No se pudo actualizar el insumo"}
+
+
+# Eliminar Insumo
+def eliminar_insumo(id_insumo: int):
+    conexion = conectar_db()
+    if conexion is None:
+        return {"error": "No se pudo conectar a la base de datos"}
+
+    try:
+        cursor = conexion.cursor()
+        query = """
+            DELETE FROM insumos
+            WHERE id_insumo = %s
+            RETURNING id_insumo;
+        """
+        cursor.execute(query, (id_insumo,))
+        eliminado = cursor.fetchone()
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+
+        if not eliminado:
+            return {"error": "Insumo no encontrado"}
+
+        return {"mensaje": "Insumo eliminado con éxito", "id_insumo": eliminado[0]}
+    except Exception as e:
+        print(f"Error al eliminar insumo: {e}")
+        return {"error": "No se pudo eliminar el insumo"}        
         
 
 # 4. Controlador de Atenciones Médicas  

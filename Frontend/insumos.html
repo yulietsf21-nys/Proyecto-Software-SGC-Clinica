@@ -1,74 +1,532 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGC - Clínica | Gestión de Insumos</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGC - Clínica | Gestión de Insumos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --azul-sidebar: #0d6efd;
+      --azul-oscuro: #084298;
+      --fondo-suave: #f4f7fb;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--fondo-suave);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: linear-gradient(180deg, #0d6efd 0%, #084298 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 500;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar-empresa {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e9f0;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-clinica-img {
+      height: 40px;
+      width: 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+    }
+
+    .avatar-mini {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #0d6efd;
+    }
+
+    @media (max-width: 768px) {
+      .app-layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
 </head>
 <body>
+  <div class="app-layout">
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <div>
+        <nav class="nav flex-column">
+          <a class="nav-link" href="index.html">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Inicio</span>
+          </a>
+          <a class="nav-link" href="usuarios.html" id="menu-usuarios">
+            <i class="bi bi-people-fill"></i>
+            <span>Usuarios</span>
+          </a>
+          <a class="nav-link active" href="insumos.html" id="menu-insumos">
+            <i class="bi bi-box-seam-fill"></i>
+            <span>Insumos</span>
+          </a>
+          <a class="nav-link" href="atenciones.html">
+            <i class="bi bi-clipboard2-pulse-fill"></i>
+            <span>Atenciones</span>
+          </a>
+          <a class="nav-link" href="perfil.html">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Mi Perfil</span>
+          </a>
+        </nav>
+      </div>
 
-    <!-- Navegación -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">SGC Clínica</a>
-            <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="index.html">Inicio</a>
-                <a class="nav-link" href="usuarios.html">Usuarios</a>
-                <a class="nav-link active" href="insumos.html">Insumos</a>
+      <div class="pt-3 border-top border-white border-opacity-25">
+        <button type="button" class="btn btn-light btn-sm w-100 fw-semibold text-primary" onclick="cerrarSesion()">
+          <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-area">
+      <!-- BARRA SUPERIOR -->
+      <header class="topbar-empresa shadow-sm">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.history.back()" title="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.history.forward()" title="Avanzar">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+
+          <div class="d-flex align-items-center gap-2 ms-2">
+            <div class="logo-clinica-img d-flex align-items-center justify-content-center rounded-3"
+                 style="background-color: #e8effd; color: #0d6efd;">
+              <i class="bi bi-hospital fs-5"></i>
             </div>
+            <div class="lh-1">
+              <div class="fw-bold text-dark">SGC Clínica</div>
+              <small class="text-muted">Sistema de Gestión de Costos</small>
+            </div>
+          </div>
         </div>
-    </nav>
 
-    <!-- Contenido -->
-    <div class="container mt-4">
-        <h2 class="mb-4 text-primary fw-bold">Gestión de Insumos Médicos</h2>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+            <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;"></i> Activo
+          </span>
+
+          <a href="perfil.html" class="text-decoration-none d-flex align-items-center gap-2 bg-light border rounded-pill px-3 py-1">
+            <img id="topAvatar" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar" class="avatar-mini">
+            <div class="lh-1 text-start">
+              <div class="fw-semibold text-dark small" id="topNombre">Nancy</div>
+              <small class="text-primary" style="font-size: 0.72rem;" id="topRol">Administrador</small>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- CONTENIDO -->
+      <main class="container-fluid p-4">
+        <div id="alertaSistemaInsumos" class="mb-3"></div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <h2 class="text-primary fw-bold mb-0">Gestión de Insumos Médicos</h2>
+          <button type="button" class="btn btn-primary" id="btnRegistrarInsumo" onclick="abrirModalNuevoInsumo()">
+            <i class="bi bi-plus-circle me-1"></i> Registrar nuevo insumo
+          </button>
+        </div>
 
         <!-- Tabla para Listar Insumos -->
-        <div class="card p-4">
-            <h5 class="mb-3">Inventario Actual de Insumos</h5>
-            <table class="table table-striped table-hover">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre Insumo</th>
-                        <th>Stock / Cantidad</th>
-                    </tr>
-                </thead>
-                <tbody id="tablaInsumos">
-                    <!-- Datos dinámicos -->
-                </tbody>
+        <div class="card border-0 shadow-sm rounded-4 p-4" id="seccionTablaInsumos">
+          <h5 class="mb-3 fw-bold">Inventario Actual de Insumos</h5>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre Insumo</th>
+                  <th>Stock / Cantidad</th>
+                  <th class="text-center" id="colAccionesInsumos">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaInsumos">
+                <!-- Datos dinámicos -->
+              </tbody>
             </table>
+          </div>
         </div>
+      </main>
     </div>
+  </div>
 
-    <!-- Script de Conexión -->
-    <script>
-        const API_URL = 'http://127.0.0.1:8000';
+  <!-- VENTANA FLOTANTE (MODAL) PARA REGISTRAR / MODIFICAR INSUMO -->
+  <div class="modal fade" id="modalInsumo" tabindex="-1" aria-labelledby="tituloModalInsumo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="tituloModalInsumo">Registrar Nuevo Insumo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formInsumo" class="row g-3">
+            <input type="hidden" id="insumoIdEditando">
+            <div class="col-md-4">
+              <label for="nombre_insumo" class="form-label">Nombre del Insumo</label>
+              <input type="text" id="nombre_insumo" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+              <label for="costo_unitario" class="form-label">Costo Unitario</label>
+              <input type="number" id="costo_unitario" class="form-control" min="0" step="any" required>
+            </div>
+            <div class="col-md-3">
+              <label for="unidad_medida" class="form-label">Unidad de Medida</label>
+              <input type="text" id="unidad_medida" class="form-control" placeholder="Ej: Unidad, Paquete" required>
+            </div>
+            <div class="col-md-3">
+              <label for="stock" class="form-label">Stock / Cantidad</label>
+              <input type="number" id="stock" class="form-control" min="0" required>
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2 pt-2">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary" id="btnGuardarInsumo">Guardar Insumo</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        async function cargarInsumos() {
-            try {
-                const response = await fetch(`${API_URL}/insumos`);
-                const insumos = await response.json();
-                const tbody = document.getElementById('tablaInsumos');
-                tbody.innerHTML = '';
-                
-                insumos.forEach(item => {
-                    tbody.innerHTML += `
-                        <tr>
-                            <td>${item.id || 'N/A'}</td>
-                            <td>${item.nombre}</td>
-                            <td>${item.cantidad}</td>
-                        </tr>
-                    `;
-                });
-            } catch (error) {
-                console.error("Error al obtener insumos:", error);
-            }
+  <!-- VENTANA FLOTANTE PARA CONFIRMAR ELIMINACIÓN -->
+  <div class="modal fade" id="modalConfirmarEliminarInsumo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-danger">Confirmar eliminación</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          ¿Seguro que deseas eliminar el insumo <strong id="nombreInsumoEliminar">este registro</strong>?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmarEliminarInsumo">Sí, eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const API_URL = 'http://127.0.0.1:8000';
+    const ROLES_AUTORIZADOS_INSUMOS = ['Administrador', 'Auxiliar'];
+    let listaInsumosCache = [];
+    let idInsumoPendienteEliminar = null;
+
+    function puedeGestionarInsumos() {
+      const rol = localStorage.getItem('usuarioRol') || '';
+      return ROLES_AUTORIZADOS_INSUMOS.includes(rol);
+    }
+
+    function obtenerInstanciaModalInsumo() {
+      const el = document.getElementById('modalInsumo');
+      return el && typeof bootstrap !== 'undefined'
+        ? bootstrap.Modal.getOrCreateInstance(el)
+        : null;
+    }
+
+    function obtenerInstanciaModalEliminar() {
+      const el = document.getElementById('modalConfirmarEliminarInsumo');
+      return el && typeof bootstrap !== 'undefined'
+        ? bootstrap.Modal.getOrCreateInstance(el)
+        : null;
+    }
+
+    function abrirModalNuevoInsumo() {
+      if (!puedeGestionarInsumos()) {
+        mostrarAlertaInsumo('Tu rol solo tiene permisos de consulta en el inventario de insumos.', true);
+        return;
+      }
+      document.getElementById('formInsumo').reset();
+      document.getElementById('insumoIdEditando').value = '';
+      document.getElementById('tituloModalInsumo').textContent = 'Registrar Nuevo Insumo';
+      document.getElementById('btnGuardarInsumo').textContent = 'Guardar Insumo';
+      const instancia = obtenerInstanciaModalInsumo();
+      if (instancia) instancia.show();
+    }
+
+    function prepararEdicionInsumo(idInsumo) {
+      if (!puedeGestionarInsumos()) {
+        mostrarAlertaInsumo('No tienes permisos para modificar insumos.', true);
+        return;
+      }
+      const insumo = listaInsumosCache.find(item => String(item.id_insumo) === String(idInsumo));
+      if (!insumo) {
+        mostrarAlertaInsumo('No se encontraron los datos del insumo seleccionado.', true);
+        return;
+      }
+
+      document.getElementById('insumoIdEditando').value = insumo.id_insumo;
+      document.getElementById('nombre_insumo').value = insumo.nombre_insumo ?? '';
+      document.getElementById('costo_unitario').value = insumo.costo_unitario ?? 0;
+      document.getElementById('unidad_medida').value = insumo.unidad_medida ?? '';
+      document.getElementById('stock').value = insumo.stock ?? 0;
+      document.getElementById('tituloModalInsumo').textContent = 'Modificar Insumo';
+      document.getElementById('btnGuardarInsumo').textContent = 'Actualizar Insumo';
+
+      const instancia = obtenerInstanciaModalInsumo();
+      if (instancia) instancia.show();
+    }
+
+    function abrirModalEliminarInsumo(idInsumo, nombreInsumo) {
+      if (!puedeGestionarInsumos()) {
+        mostrarAlertaInsumo('No tienes permisos para eliminar insumos.', true);
+        return;
+      }
+      idInsumoPendienteEliminar = idInsumo;
+      const labelNombre = document.getElementById('nombreInsumoEliminar');
+      if (labelNombre) {
+        labelNombre.textContent = nombreInsumo || `ID ${idInsumo}`;
+      }
+      const instancia = obtenerInstanciaModalEliminar();
+      if (instancia) instancia.show();
+    }
+
+    function cerrarModalInsumoYIrALista() {
+      const instancia = obtenerInstanciaModalInsumo();
+      if (instancia) instancia.hide();
+      const listaEl = document.getElementById('seccionTablaInsumos');
+      if (listaEl) {
+        listaEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function mostrarAlertaInsumo(mensaje, esError = false) {
+      const contenedor = document.getElementById('alertaSistemaInsumos');
+      if (!contenedor) return;
+
+      const tipo = esError ? 'danger' : 'success';
+      const icono = esError ? 'bi-exclamation-octagon-fill' : 'bi-check-circle-fill';
+
+      contenedor.innerHTML = `
+        <div class="alert alert-${tipo} alert-dismissible fade show shadow-sm rounded-3" role="alert">
+          <i class="bi ${icono} me-2"></i>${mensaje}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+      `;
+    }
+
+    function actualizarVisibilidadAcciones() {
+      const autorizado = puedeGestionarInsumos();
+      const btnRegistrar = document.getElementById('btnRegistrarInsumo');
+      const colAcciones = document.getElementById('colAccionesInsumos');
+
+      if (btnRegistrar) {
+        btnRegistrar.style.display = autorizado ? '' : 'none';
+      }
+      if (colAcciones) {
+        colAcciones.style.display = autorizado ? '' : 'none';
+      }
+      document.querySelectorAll('.celda-acciones-insumo').forEach(celda => {
+        celda.style.display = autorizado ? '' : 'none';
+      });
+    }
+
+    async function cargarInsumos() {
+      try {
+        const response = await fetch(`${API_URL}/insumos`);
+        const insumos = await response.json();
+        listaInsumosCache = Array.isArray(insumos) ? insumos : [];
+        const tbody = document.getElementById('tablaInsumos');
+        tbody.innerHTML = '';
+        const autorizado = puedeGestionarInsumos();
+
+        listaInsumosCache.forEach(item => {
+          const nombreSeguro = String(item.nombre_insumo || '').replace(/'/g, "\\'");
+          tbody.innerHTML += `
+            <tr>
+              <td>${item.id_insumo || 'N/A'}</td>
+              <td>${item.nombre_insumo || 'N/A'}</td>
+              <td>${item.stock ?? 'N/A'}</td>
+              <td class="text-center celda-acciones-insumo" style="${autorizado ? '' : 'display: none;'}">
+                <div class="d-inline-flex gap-2">
+                  <button type="button" class="btn btn-warning btn-sm" onclick="prepararEdicionInsumo('${item.id_insumo}')">
+                    Editar
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="abrirModalEliminarInsumo('${item.id_insumo}', '${nombreSeguro}')">
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        });
+        actualizarVisibilidadAcciones();
+      } catch (error) {
+        console.error('Error al obtener insumos:', error);
+      }
+    }
+
+    document.getElementById('formInsumo').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      if (!puedeGestionarInsumos()) {
+        cerrarModalInsumoYIrALista();
+        mostrarAlertaInsumo('No tienes permisos para guardar cambios en insumos.', true);
+        return;
+      }
+
+      const idEditando = document.getElementById('insumoIdEditando').value.trim();
+      const esEdicion = Boolean(idEditando);
+
+      const datosInsumo = {
+        nombre_insumo: document.getElementById('nombre_insumo').value.trim(),
+        costo_unitario: Number(document.getElementById('costo_unitario').value),
+        unidad_medida: document.getElementById('unidad_medida').value.trim(),
+        stock: Number(document.getElementById('stock').value)
+      };
+
+      const url = esEdicion ? `${API_URL}/insumos/${idEditando}` : `${API_URL}/insumos`;
+      const metodo = esEdicion ? 'PUT' : 'POST';
+
+      try {
+        const respuesta = await fetch(url, {
+          method: metodo,
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(datosInsumo)
+        });
+
+        const data = await respuesta.json().catch(() => ({}));
+
+        if (respuesta.ok && !data.error) {
+          document.getElementById('formInsumo').reset();
+          document.getElementById('insumoIdEditando').value = '';
+          await cargarInsumos();
+          cerrarModalInsumoYIrALista();
+          mostrarAlertaInsumo(
+            esEdicion ? 'Insumo actualizado correctamente.' : 'Insumo registrado correctamente.',
+            false
+          );
+        } else {
+          console.error('Error al guardar insumo:', data);
+          cerrarModalInsumoYIrALista();
+          mostrarAlertaInsumo(data.error || 'No se pudo guardar el insumo. Revisa los datos.', true);
         }
+      } catch (error) {
+        console.error('Error de conexión:', error);
+        cerrarModalInsumoYIrALista();
+        mostrarAlertaInsumo('Error al conectar con el servidor.', true);
+      }
+    });
 
-        window.onload = cargarInsumos;
-    </script>
+    document.getElementById('btnConfirmarEliminarInsumo').addEventListener('click', async function () {
+      if (!puedeGestionarInsumos() || !idInsumoPendienteEliminar) return;
+
+      const idEliminar = idInsumoPendienteEliminar;
+      idInsumoPendienteEliminar = null;
+
+      try {
+        const respuesta = await fetch(`${API_URL}/insumos/${idEliminar}`, {
+          method: 'DELETE'
+        });
+        const data = await respuesta.json().catch(() => ({}));
+
+        const instancia = obtenerInstanciaModalEliminar();
+        if (instancia) instancia.hide();
+
+        if (respuesta.ok && !data.error) {
+          await cargarInsumos();
+          document.getElementById('seccionTablaInsumos')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          mostrarAlertaInsumo('Insumo eliminado correctamente.', false);
+        } else {
+          mostrarAlertaInsumo(data.error || 'No se pudo eliminar el insumo.', true);
+        }
+      } catch (error) {
+        console.error('Error al eliminar insumo:', error);
+        const instancia = obtenerInstanciaModalEliminar();
+        if (instancia) instancia.hide();
+        mostrarAlertaInsumo('Error al conectar con el servidor.', true);
+      }
+    });
+
+    function verificarSesion() {
+      const rol = localStorage.getItem('usuarioRol');
+      const nombre = localStorage.getItem('usuarioNombre');
+      if (!rol && !nombre) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      const perfil = JSON.parse(localStorage.getItem('perfilUsuario') || '{}');
+      const nombreMostrar = perfil.nombre || nombre || 'Usuario';
+      const elNombre = document.getElementById('topNombre');
+      const elRol = document.getElementById('topRol');
+      const elAvatar = document.getElementById('topAvatar');
+
+      if (elNombre) elNombre.textContent = nombreMostrar;
+      if (elRol && rol) elRol.textContent = rol;
+      if (elAvatar && perfil.foto) elAvatar.src = perfil.foto;
+
+      actualizarVisibilidadAcciones();
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem('usuarioRol');
+      localStorage.removeItem('usuarioNombre');
+      window.location.replace('login.html');
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      cargarInsumos();
+      verificarSesion();
+    });
+
+    window.addEventListener('pageshow', function () {
+      verificarSesion();
+    });
+  </script>
 </body>
 </html>

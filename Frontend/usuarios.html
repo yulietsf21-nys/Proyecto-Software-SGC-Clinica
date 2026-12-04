@@ -1,103 +1,402 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGC - Clínica | Gestión de Usuarios</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGC - Clínica | Gestión de Usuarios</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --azul-sidebar: #0d6efd;
+      --azul-oscuro: #084298;
+      --fondo-suave: #f4f7fb;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--fondo-suave);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: linear-gradient(180deg, #0d6efd 0%, #084298 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 500;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar-empresa {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e9f0;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-clinica-img {
+      height: 40px;
+      width: 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+    }
+
+    .avatar-mini {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #0d6efd;
+    }
+
+    @media (max-width: 768px) {
+      .app-layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
 </head>
 <body>
+  <div class="app-layout">
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <div>
+        <nav class="nav flex-column">
+          <a class="nav-link" href="index.html">
+            <i class="bi bi-house-door-fill"></i>
+            <span>Inicio</span>
+          </a>
+          <a class="nav-link active" href="usuarios.html" id="menu-usuarios">
+            <i class="bi bi-people-fill"></i>
+            <span>Usuarios</span>
+          </a>
+          <a class="nav-link" href="insumos.html">
+            <i class="bi bi-box-seam-fill"></i>
+            <span>Insumos</span>
+          </a>
+          <a class="nav-link" href="atenciones.html">
+            <i class="bi bi-clipboard2-pulse-fill"></i>
+            <span>Atenciones</span>
+          </a>
+          <a class="nav-link" href="perfil.html">
+            <i class="bi bi-person-badge-fill"></i>
+            <span>Mi Perfil</span>
+          </a>
+        </nav>
+      </div>
 
-    <!-- Navegación -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">SGC Clínica</a>
-            <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="index.html">Inicio</a>
-                <a class="nav-link active" href="usuarios.html">Usuarios</a>
-                <a class="nav-link" href="insumos.html">Insumos</a>
+      <div class="pt-3 border-top border-white border-opacity-25">
+        <button type="button" class="btn btn-light btn-sm w-100 fw-semibold text-primary" onclick="cerrarSesion()">
+          <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="main-area">
+      <!-- BARRA SUPERIOR -->
+      <header class="topbar-empresa shadow-sm">
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.history.back()" title="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.history.forward()" title="Avanzar">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+
+          <div class="d-flex align-items-center gap-2 ms-2">
+            <div class="logo-clinica-img d-flex align-items-center justify-content-center rounded-3"
+               style="background-color: #e8effd; color: #0d6efd;">
+            <i class="bi bi-hospital fs-5"></i>
+          </div>
+            <div>
+              <div class="fw-bold text-dark lh-1">SGC Clínica</div>
+              <small class="text-muted">Sistema de Gestión de Costos</small>
             </div>
+          </div>
         </div>
-    </nav>
 
-    <!-- Contenido -->
-    <div class="container mt-4">
-        <h2 class="mb-4 text-primary fw-bold">Gestión de Usuarios</h2>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+            <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem;"></i> Activo
+          </span>
 
-        <!-- Formulario para Registrar / Editar Usuario -->
-        <div class="card p-4 mb-4">
-            <h5 class="mb-3" id="formTitulo">Registrar / Modificar Usuario</h5>
-            <form id="formUsuario">
-                <!-- Campo oculto para almacenar el ID en modo edición -->
-                <input type="hidden" id="usuarioId">
+          <a href="perfil.html" class="text-decoration-none d-flex align-items-center gap-2 bg-light border rounded-pill px-3 py-1" title="Ver o editar mi perfil">
+            <img id="topAvatar" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Avatar" class="avatar-mini">
+            <div class="lh-1 text-start">
+              <div class="fw-semibold text-dark small" id="topNombre">Nancy</div>
+              <small class="text-primary" style="font-size: 0.72rem;" id="topRol">Administrador</small>
+            </div>
+          </a>
+        </div>
+      </header>
 
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="nombre" class="form-label">Nombre</label>
-                        <input type="text" class="form-control" id="nombre" required>
-                    </div>
-                    
-                    <div class="col-md-6 mb-3">
-                        <label for="apellido" class="form-label">Apellido</label>
-                        <input type="text" class="form-control" id="apellido" required>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="correo" class="form-label">Correo</label>
-                        <input type="email" class="form-control" id="correo" required>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label for="contrasena" class="form-label">Contraseña</label>
-                        <input type="password" class="form-control" id="contrasena">
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="rol" class="form-label">Rol</label>
-                    <select class="form-select" id="rol" required>
-                        <option value="Auxiliar">Auxiliar</option>
-                        <option value="Administrador">Administrador</option>
-                        <option value="Médico">Médico</option>
-                    </select>
-                </div>
-
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-success" id="btnGuardar">Guardar Usuario</button>
-                    <button type="button" class="btn btn-secondary" id="btnCancelar" onclick="limpiarFormulario()" style="display: none;">Cancelar Edición</button>
-                </div>
-            </form>
+      <!-- CONTENIDO -->
+      <main class="container-fluid p-4">
+        <div id="alertaSistemaUsuarios" class="mb-3"></div>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <h2 class="text-primary fw-bold mb-0">Gestión de Usuarios</h2>
+          <button type="button" class="btn btn-primary" onclick="abrirModalNuevoUsuario()">
+            <i class="bi bi-person-plus-fill me-1"></i> Registrar nuevo usuario
+          </button>
         </div>
 
         <!-- Tabla para Listar Usuarios -->
-        <div class="card p-4">
-            <h5 class="mb-3">Lista de Usuarios Registrados</h5>
-            <div class="table-responsive">
-                <table class="table table-striped table-hover">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Apellido</th>
-                            <th>Correo</th>
-                            <th>Rol</th>
-                            <th class="text-center">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tablaUsuarios">
-                        <!-- Los datos se llenarán dinámicamente con JavaScript -->
-                    </tbody>
-                </table>
-            </div>
+        <div class="card border-0 shadow-sm rounded-4 p-4" id="seccionTablaUsuarios">
+          <h5 class="mb-3 fw-bold">Lista de Usuarios Registrados</h5>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Apellido</th>
+                  <th>Correo</th>
+                  <th>Rol</th>
+                  <th class="text-center">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaUsuarios">
+                <!-- Los datos se llenarán dinámicamente con app.js -->
+              </tbody>
+            </table>
+          </div>
         </div>
+      </main>
     </div>
-<!-- Enlazamos el archivo de lógica JavaScript -->
-    <script src="app.js"></script>
-</body>
-</html>
-    
+  </div>
+
+  <!-- VENTANA FLOTANTE (MODAL) PARA REGISTRAR / MODIFICAR USUARIO -->
+  <div class="modal fade" id="modalUsuario" tabindex="-1" aria-labelledby="formTítulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="formTítulo">Registrar / Modificar Usuario</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body p-4">
+            <div id="alertaRolModal" class="mb-3"></div>
+            <form id="formUsuario">
+            <input type="hidden" id="usuarioId">
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="nombre" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="apellido" class="form-label">Apellido</label>
+                <input type="text" class="form-control" id="apellido" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="correo" class="form-label">Correo</label>
+                <input type="email" class="form-control" id="correo" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="contrasena" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="contrasena">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="rol" class="form-label">Rol</label>
+              <select class="form-select" id="rol" required>
+                <option value="Auxiliar">Auxiliar</option>
+                <option value="Administrador">Administrador</option>
+                <option value="Médico">Médico</option>
+                <option value="Contador">Contador</option>
+              </select>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 pt-2">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+              <button type="button" class="btn btn-outline-secondary" id="btnCancelar" onclick="cancelarEdicionModal()" style="display: none;">Cancelar Edición</button>
+              <button type="submit" class="btn btn-success" id="btnGuardar">Guardar Usuario</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enlazamos el archivo de lógica JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function obtenerInstanciaModal() {
+      const el = document.getElementById('modalUsuario');
+      return bootstrap.Modal.getOrCreateInstance(el);
+    }
+
+    function verificarSesion() {
+      const rol = localStorage.getItem('usuarioRol');
+      const nombre = localStorage.getItem('usuarioNombre');
+
+      if (!rol && !nombre) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      // Solo el Administrador puede acceder a Gestión de Usuarios
+      if (rol !== 'Administrador') {
+        window.location.replace('index.html');
+        return;
+      }
+
+      const perfil = JSON.parse(localStorage.getItem('perfilUsuario') || '{}');
+      const nombreMostrar = perfil.nombre || nombre || 'Usuario';
+      document.getElementById('topNombre').textContent = nombreMostrar;
+      document.getElementById('topRol').textContent = rol;
+      if (perfil.foto) {
+        document.getElementById('topAvatar').src = perfil.foto;
+      }
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem('usuarioRol');
+      localStorage.removeItem('usuarioNombre');
+      window.location.replace('login.html');
+    }
+
+    function abrirModalNuevoUsuario() {
+      if (typeof limpiarFormulario === 'function') {
+        limpiarFormulario();
+      } else {
+        document.getElementById('formUsuario').reset();
+        document.getElementById('usuarioId').value = '';
+      }
+      document.getElementById('formTítulo').textContent = 'Registrar Nuevo Usuario';
+      obtenerInstanciaModal().show();
+    }
+
+    function cerrarModalUsuario() {
+      obtenerInstanciaModal().hide();
+      document.getElementById('seccionTablaUsuarios').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function cancelarEdicionModal() {
+      if (typeof limpiarFormulario === 'function') {
+        limpiarFormulario();
+      }
+      cerrarModalUsuario();
+    }
+
+    // Al hacer clic en Editar desde la tabla, abrimos la ventana flotante y cargamos los datos
+    const prepararEdicionOriginal = window.prepararEdicion;
+    if (typeof prepararEdicionOriginal === 'function') {
+      window.prepararEdicion = function (...args) {
+        prepararEdicionOriginal.apply(this, args);
+        document.getElementById('formTítulo').textContent = 'Modificar Usuario';
+        obtenerInstanciaModal().show();
+      };
+    }
+
+   // Cuando se cierra el modal (al guardar, cancelar o cerrar), refrescamos la tabla
+    const ROLES_DISPONIBLES_REGISTRO = ['Auxiliar', 'Administrador'];
+
+    function mostrarAvisoRolNoDisponible(rolSeleccionado) {
+      const contenedor = document.getElementById('alertaRolModal');
+      if (!contenedor) return;
+
+      contenedor.innerHTML = `
+        <div class="alert alert-warning d-flex align-items-center justify-content-between mb-0" role="alert">
+          <div>
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            El rol <strong>${rolSeleccionado}</strong> aún no está disponible para registro mientras se realizan los ajustes. Por favor selecciona <strong>Auxiliar</strong> o <strong>Administrador</strong>.
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+      `;
+    }
+
+    function limpiarAvisoRolModal() {
+      const contenedor = document.getElementById('alertaRolModal');
+      if (contenedor) contenedor.innerHTML = '';
+    }
+
+    const modalUsuarioEl = document.getElementById('modalUsuario');
+    if (modalUsuarioEl) {
+      modalUsuarioEl.addEventListener('show.bs.modal', limpiarAvisoRolModal);
+      modalUsuarioEl.addEventListener('hidden.bs.modal', function () {
+        limpiarAvisoRolModal();
+        if (typeof cargarUsuarios === 'function') {
+          cargarUsuarios();
+        }
+      });
+    }
+
+    const selectRolEl = document.getElementById('rol');
+    if (selectRolEl) {
+      selectRolEl.addEventListener('change', function () {
+        if (!ROLES_DISPONIBLES_REGISTRO.includes(this.value)) {
+          mostrarAvisoRolNoDisponible(this.value);
+        } else {
+          limpiarAvisoRolModal();
+        }
+      });
+    }
+
+    const formUsuarioEl = document.getElementById('formUsuario');
+    if (formUsuarioEl) {
+      formUsuarioEl.addEventListener('submit', function (e) {
+        const rolElegido = document.getElementById('rol')?.value || '';
+        if (!ROLES_DISPONIBLES_REGISTRO.includes(rolElegido)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          mostrarAvisoRolNoDisponible(rolElegido);
+          return;
+        }
+
+        setTimeout(() => {
+          cerrarModalUsuario();
+        }, 700);
+      }, true);
+    }
+
+    verificarSesion();
+
+    window.addEventListener('pageshow', function () {
+      verificarSesion();
+    });
+  </script>
 </body>
 </html>

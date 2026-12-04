@@ -11,8 +11,22 @@ async function cargarUsuarios() {
         
         tbody.innerHTML = '';
         
+        // 1. Obtenemos el rol del usuario conectado actualmente desde el navegador
+        const rolActual = localStorage.getItem('usuarioRol') || 'Auxiliar';
+        
         usuarios.forEach(u => {
             const userId = u.id || u.id_usuario || u.usuario_id;
+
+            // 2. Creamos una variable dinámica para los botones según el rol
+            let botonesAccion = `<span class="badge bg-secondary">Solo lectura</span>`;
+            
+            // Si el rol actual es Administrador, le permitimos ver los botones de Editar y Eliminar
+            if (rolActual === 'Administrador') {
+                botonesAccion = `
+                    <button class="btn btn-warning btn-sm me-1" onclick="prepararEdicion(${userId}, '${u.nombre}', '${u.apellido || ''}', '${u.correo}', '${u.rol || 'Auxiliar'}')">Editar</button>
+                    <button class="btn btn-danger btn-sm" onclick="eliminarUsuario(${userId})">Eliminar</button>
+                `;
+            }
 
             tbody.innerHTML += `
                 <tr>
@@ -22,8 +36,7 @@ async function cargarUsuarios() {
                     <td>${u.correo}</td>
                     <td>${u.rol || 'Auxiliar'}</td>
                     <td class="text-center">
-                        <button class="btn btn-warning btn-sm me-1" onclick="prepararEdicion(${userId}, '${u.nombre}', '${u.apellido || ''}', '${u.correo}', '${u.rol || 'Auxiliar'}')">Editar</button>
-                        <button class="btn btn-danger btn-sm" onclick="eliminarUsuario(${userId})">Eliminar</button>
+                        ${botonesAccion}
                     </td>
                 </tr>
             `;
@@ -32,7 +45,6 @@ async function cargarUsuarios() {
         console.error("Error al obtener usuarios:", error);
     }
 }
-
 const formUsuario = document.getElementById('formUsuario');
 if (formUsuario) {
     formUsuario.addEventListener('submit', async (e) => {
@@ -118,3 +130,14 @@ async function eliminarUsuario(id) {
 }
 
 window.onload = cargarUsuarios;
+
+// Función para cerrar sesión
+function cerrarSesion() {
+  localStorage.removeItem('usuarioRol');
+  localStorage.removeItem('usuarioNombre');
+  window.location.replace('login.html');
+
+    
+    // 2. Redirigimos al usuario de vuelta a la página de login
+    window.location.href = 'login.html';
+}
