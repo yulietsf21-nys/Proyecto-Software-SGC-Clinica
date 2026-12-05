@@ -1,6 +1,6 @@
 from fastapi import HTTPException
-from conexion import conectar_db
-from modelos import ( 
+from Backend.conexion import conectar_db
+from Backend.modelos import ( 
     UsuarioSchema,
     ServicioSchema,
     InsumoSchema,

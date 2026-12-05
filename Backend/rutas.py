@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from modelos import (
+from Backend.modelos import (
     UsuarioSchema,
     LoginSchema,
     ServicioSchema,
@@ -9,7 +9,7 @@ from modelos import (
 )
 
 # Importamos todas las funciones necesarias desde controladores con el sufijo _db
-from controladores import (
+from Backend.controladores import (
     obtener_usuarios_db, crear_usuario_db, actualizar_usuario_db, eliminar_usuario_db,
     autenticar_usuario_db,
     obtener_servicios_db, crear_servicio_db,
