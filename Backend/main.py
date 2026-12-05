@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from Backend.rutas import router
 
 # Importamos los esquemas de Pydantic
-from modelos import (
+from Backend.modelos import (
     UsuarioSchema,
     ServicioSchema,
     InsumoSchema,
